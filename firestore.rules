@@ -1,0 +1,37 @@
+rules_version = '2';
+
+// Règles Firestore — accès au registre des fichiers partagés
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Collection "files" : métadonnées des fichiers uploadés
+    match /files/{fileId} {
+
+      // Lecture : seulement le propriétaire ou un utilisateur autorisé
+      allow read: if request.auth != null
+        && (
+          request.auth.uid == resource.data.owner
+          || request.auth.uid in resource.data.allowedUsers
+        );
+
+      // Création : utilisateur authentifié, doit se déclarer comme owner
+      // (en pratique le doc est créé par la Cloud Function onFileUploaded,
+      //  cette règle protège contre les créations directes côté client)
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.owner;
+
+      // Mise à jour : uniquement le propriétaire
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.owner;
+
+      // Suppression : uniquement le propriétaire
+      allow delete: if request.auth != null
+        && request.auth.uid == resource.data.owner;
+    }
+
+    // Refus par défaut sur toutes les autres collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

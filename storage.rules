@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Règles Storage — bucket des fichiers uploadés
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Dossier uploads/{uid}/{fileId}
+    // Seul le propriétaire peut écrire son propre dossier
+    // Aucune lecture directe : tout passe par la Cloud Function getSecureLink
+    match /uploads/{uid}/{fileId} {
+
+      // Lecture interdite côté client (Signed URL générée par la Cloud Function)
+      allow read: if false;
+
+      // Écriture (create / update / delete) : utilisateur authentifié,
+      // doit opérer dans SON dossier.
+      //  - En cas de DELETE, request.resource == null : on autorise sans
+      //    valider taille/type.
+      //  - En cas de CREATE/UPDATE : on impose taille < 50 Mo et MIME OK.
+      allow write: if request.auth != null
+        && request.auth.uid == uid
+        && (
+          request.resource == null
+          || (
+            request.resource.size < 50 * 1024 * 1024
+            && request.resource.contentType.matches('application/.*|image/.*|text/.*')
+          )
+        );
+    }
+
+    // Refus par défaut sur tout autre chemin
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

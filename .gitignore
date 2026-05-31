@@ -1,0 +1,74 @@
+# Dépendances
+node_modules/
+**/node_modules/
+
+# Builds
+dist/
+build/
+**/dist/
+**/build/
+functions/lib/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log
+storage-debug.log
+.runtimeconfig.json
+emulator-data/
+
+# Variables d'environnement
+.env
+.env.local
+.env.*.local
+*.local
+
+# Backend (legacy, conservé pour historique)
+backend/uploads/
+backend/data/
+
+# Caches divers
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+.next/
+.nuxt/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Éditeurs / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# Coverage / tests
+coverage/
+*.lcov
+.nyc_output/
+
+# Divers
+*.tgz
+*.tsbuildinfo

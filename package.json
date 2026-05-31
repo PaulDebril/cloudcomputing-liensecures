@@ -1,0 +1,18 @@
+{
+  "name": "cloudcomputing-liensecures",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Partage sécurisé de fichiers — Livrable 2 (Firebase)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix functions install && npm --prefix frontend install",
+    "build:functions": "npm --prefix functions run build",
+    "dev:emulators": "firebase emulators:start --only auth,firestore,storage,functions",
+    "dev:functions": "npm --prefix functions run build:watch",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "npm run build:functions && concurrently -n EMU,FN,WEB -c blue,magenta,green \"npm:dev:emulators\" \"npm:dev:functions\" \"npm:dev:frontend\"",
+    "deploy": "firebase deploy --only firestore:rules,storage,functions"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
